@@ -1,0 +1,39 @@
+{
+  "datasets": 256,
+  "models": 4,
+  "n": [
+    32,
+    128
+  ],
+  "overlap": [
+    0.1,
+    0.3
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "bootstrap": 64,
+  "exponent": 0.6,
+  "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/bba9be4bc526c5d515a9d3c16ccfe138-Supplemental-Conference.zip",
+  "source_path": "opera/experiments/ensemble_ope/graph_eval.py",
+  "source_sha256": "67a50cab34d8db31d56329023db28a66d0331113d9a74edf9f92225417a271c8",
+  "candidate_l1_budget": 3,
+  "ridge_fraction": 0.01,
+  "primary_ci_seed": 991100,
+  "primary_ci_repeats": 10000
+}
