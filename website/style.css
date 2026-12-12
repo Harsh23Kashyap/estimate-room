@@ -225,7 +225,7 @@ label {
 select,
 textarea {
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 0;
   background: var(--white);
   color: var(--ink);
