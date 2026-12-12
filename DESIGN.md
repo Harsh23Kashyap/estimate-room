@@ -1,0 +1,7 @@
+# Estimate Room design contract
+
+A policy-estimate review workspace for a researcher, opening on the negative result rather than a promise. Warm ivory #f5f0e6, ink #302a32, wine #713650, ochre #925815, and blue #315c83. Newsreader display serif and Karla body. Wide asymmetric opening with an actual aggregate MSE comparison; the desk uses a narrow configuration rail alongside one large estimate plot, not a grid of marketing cards. Signature: a signed-weight rail aligned with actual estimator locations and known authored truth.
+
+Main task: compare an individual dataset's native estimate with conventional controls, examine bootstrap support and duplicate probes, save a review. Three levels: short result, interactive evidence, collapsed methods/full source records. Six saved methods and an explicitly separate manual blend; no misleading confidence/safety certificate. Every SVG has readable title/description and downloadable tables. No arbitrary animated particle decoration; click-to-play bootstrap reveal is finite and stops offscreen/on hidden. Reduced-motion requests single-step behavior. Failure blocks controls, retry available. Notes local only, literal text preserved. Desktop/phone/tablet and exports verified before publication.
+
+Reject generic rounded-card dashboard, promotional improvement claims, colour-only method identity, and vague framework slogans. Science and14sealed files untouched; source is private official supplement, own code/results public. No external service inference or outreach.
