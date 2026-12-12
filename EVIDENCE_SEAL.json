@@ -1,0 +1,16 @@
+{
+  "PROTOCOL.md": "11707a55cba4a085d629690371c26e55a46434d0aee8e08da2654003362924dd",
+  "INPUT_RECIPE.json": "1f38430ad89c0d60c9987c94c0d4bfa044c90089559056f3cd959e449cbf33ee",
+  "PAPER_READ_COVERAGE.json": "812e217c0abda753a57607288b2007e584db04f3b12850d7a80a09d7cf1d6e35",
+  "READING_NOTES.md": "a0e166ab6f8f2fd51b3d62541bce211b74caca6b145d5e929de2b41c20aec7b8",
+  "REQUIREMENTS_LOCK.txt": "832eaa40ddb6eedb98777f6e98ff74c2eca2929f8a132d294d44f658e177058c",
+  "study/run.py": "719e770bf7ac2aacbc79285131e720d4ea1a8bb65d27adc497c9134a0f3cfb73",
+  "study/check.py": "0647cf798b5ce60537506da7df3f6e6e631fe040dfa570c3a2fff50b2c255021",
+  "study/check_generation.py": "56e573035183bd579405d4dce42a1c5af94a8aed0abdb6ccaab153e00395ec34",
+  "FINDINGS.md": "b22ffd1587820c0daaa32ff1ee0cbeaa6015384be2cbcd202d03380b0c09fe57",
+  "FRESH_REPRODUCTION.json": "6d343a840fab2fa0ee0fed179faac939dcd88598d235186a615c1cb4819475fd",
+  "results/main/COMPLETE.json": "e14a51bb661a67c664d12473c0f1b4fa926dfa87ef7b12bc6a2ffac050f7ae9a",
+  "results/main/environment.json": "33b0d7bdac71b5384bcf8650597fc50d2da33cd7203d3c57c109c7d93ffa8f50",
+  "results/main/records.jsonl": "c4a5e82e634804ee5974e86ec955b7157605524a5d7998ffcc3401fa29faf8f3",
+  "results/main/summary.json": "9227af06e4182e7887b5493f2fec58a8993063a64a65b8ab17f41387d79454f4"
+}
