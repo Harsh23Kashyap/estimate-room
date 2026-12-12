@@ -1,0 +1,60 @@
+{
+  "paper": "https://arxiv.org/pdf/2405.17708v2",
+  "total_layout_lines": 1341,
+  "read_ranges": [
+    [
+      1,
+      220
+    ],
+    [
+      221,
+      470
+    ],
+    [
+      471,
+      730
+    ],
+    [
+      731,
+      1030
+    ],
+    [
+      1031,
+      1341
+    ]
+  ],
+  "complete": true,
+  "notes": "All22pages including references/AppendixA.1\u2013A.10 readEOF. RenderedAlgorithm1 inspected. Conference29pageversion and supplemental acquired next; conference reading not yet complete.",
+  "rendered_pages_inspected": [
+    6
+  ],
+  "conference_version": {
+    "pages": 29,
+    "complete": true,
+    "method": "Normalized whitespace comparison confirmed pages2\u201322 identical to already fully read arXiv v2; page1 difference inspected (layout and arXiv banner only); all added pages23\u201329 readEOF.",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/bba9be4bc526c5d515a9d3c16ccfe138-Paper-Conference.pdf"
+  },
+  "supplement": {
+    "acquired": true,
+    "read": [
+      "opera/README.md",
+      "opera/requirements.txt",
+      "opera/experiments/ensemble_ope/graph_eval.py",
+      "opera/offline_rl/opes/importance_sampling.py",
+      "opera/experiments/ensemble_ope/sepsis_analysis_opera.py",
+      "opera/experiments/ensemble_ope/d4rl_eval.py",
+      "opera/offline_rl/envs/graph/graph_env.py"
+    ],
+    "code_read_complete": false,
+    "note": "Official supplement contains author source; no author code executed yet. README calls it pseudocode and notes missing data. No repository-level license identified from archive inventory; source remains private cache.",
+    "source_hashes": {
+      "opera/README.md": "69bd71ea1c9f50abfb3e6f230bd77c49f7e1e1c3f25ebf0f73639c8bdc00bdf9",
+      "opera/requirements.txt": "4699c3b4fa5d126c979c9ac7ffddd5ea2e2f333765eface98a674d690b647e6e",
+      "opera/experiments/ensemble_ope/graph_eval.py": "67a50cab34d8db31d56329023db28a66d0331113d9a74edf9f92225417a271c8",
+      "opera/offline_rl/opes/importance_sampling.py": "51759e19d61b3753bbcc5f01f641fa7666bbdbfc300bb9c8c705b60255fe1aba",
+      "opera/experiments/ensemble_ope/sepsis_analysis_opera.py": "fb3fb7e95f3b0593755e99b29cb632f5434846c12f70ca27bd3d74f79b81774e",
+      "opera/experiments/ensemble_ope/d4rl_eval.py": "d4d35de14edd853b571d07386720dd3cffa993fe27ed548d500d3fef1d76e17c",
+      "opera/offline_rl/envs/graph/graph_env.py": "addb229912efef46edb31f0ac08908d5a58758f2d5aeaea42eae7bc957faa290"
+    }
+  }
+}
