@@ -1,0 +1,22 @@
+{
+  "records.jsonl": {
+    "equal": true,
+    "main_sha256": "c4a5e82e634804ee5974e86ec955b7157605524a5d7998ffcc3401fa29faf8f3",
+    "fresh_sha256": "c4a5e82e634804ee5974e86ec955b7157605524a5d7998ffcc3401fa29faf8f3"
+  },
+  "summary.json": {
+    "equal": true,
+    "main_sha256": "9227af06e4182e7887b5493f2fec58a8993063a64a65b8ab17f41387d79454f4",
+    "fresh_sha256": "9227af06e4182e7887b5493f2fec58a8993063a64a65b8ab17f41387d79454f4"
+  },
+  "environment.json": {
+    "equal": true,
+    "main_sha256": "33b0d7bdac71b5384bcf8650597fc50d2da33cd7203d3c57c109c7d93ffa8f50",
+    "fresh_sha256": "33b0d7bdac71b5384bcf8650597fc50d2da33cd7203d3c57c109c7d93ffa8f50"
+  },
+  "COMPLETE.json": {
+    "equal": true,
+    "main_sha256": "e14a51bb661a67c664d12473c0f1b4fa926dfa87ef7b12bc6a2ffac050f7ae9a",
+    "fresh_sha256": "e14a51bb661a67c664d12473c0f1b4fa926dfa87ef7b12bc6a2ffac050f7ae9a"
+  }
+}

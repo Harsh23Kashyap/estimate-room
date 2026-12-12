@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "datasets": 256,
+  "native_calls": 1024,
+  "protocol_sha256": "11707a55cba4a085d629690371c26e55a46434d0aee8e08da2654003362924dd",
+  "recipe_sha256": "1f38430ad89c0d60c9987c94c0d4bfa044c90089559056f3cd959e449cbf33ee"
+}
