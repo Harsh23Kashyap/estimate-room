@@ -6,7 +6,10 @@ let index,
   row,
   serial = 0,
   timer = null,
-  visiblePoints = 64;
+  visiblePoints = 64,
+  ready = false,
+  initEpoch = 0,
+  clearedNote = null;
 const cache = new Map();
 const fixed = (v) =>
   Number.isFinite(v) ? Number(v).toFixed(5) : "Unavailable";
@@ -41,6 +44,8 @@ function lock(yes) {
     e.disabled = yes;
 }
 function fail(error) {
+  ready = false;
+  row = null;
   stop();
   lock(true);
   $("review").hidden = true;
@@ -57,6 +62,8 @@ function stop() {
 }
 async function load() {
   const token = ++serial;
+  ready = false;
+  row = null;
   stop();
   lock(true);
   $("review").hidden = true;
@@ -73,6 +80,7 @@ async function load() {
       cache.set(meta.file, await verified(meta.file, meta.sha256));
     if (token !== serial) return;
     group = cache.get(meta.file);
+    ready = true;
     lock(false);
     $("review").hidden = false;
     $("loading").textContent = "Saved dataset and bootstrap records verified.";
@@ -138,9 +146,9 @@ function renderStrata() {
 }
 function estimatePlot(result) {
   const svg = $("estimate-plot"),
-    w = svg.clientWidth < 500 ? 400 : 640,
+    w = Math.max(250, svg.clientWidth - 2),
     h = 215,
-    left = w === 400 ? 112 : 145,
+    left = w < 400 ? 82 : 115,
     right = w - 35;
   const vals = [row.truth, ...row.scores, result.score].filter(Number.isFinite),
     lo = Math.min(0, ...vals),
@@ -199,12 +207,12 @@ function estimatePlot(result) {
 function cloud() {
   if (!row) return;
   const svg = $("cloud"),
-    w = svg.clientWidth < 500 ? 400 : 640,
-    h = 330,
+    w = Math.max(250, svg.clientWidth - 2),
     left = 58,
-    right = w - 25,
+    right = w - 24,
     top = 25,
-    bottom = 275;
+    bottom = top + right - left,
+    h = bottom + 58;
   const a = row.bootstrap_scores[0],
     b = row.bootstrap_scores[1],
     low = Math.min(row.truth, ...a, ...b),
@@ -280,7 +288,7 @@ function cloud() {
   svg.append(
     node(
       "text",
-      { x: (left + right) / 2, y: 324, "text-anchor": "middle" },
+      { x: (left + right) / 2, y: h - 8, "text-anchor": "middle" },
       "Importance sampling (IS)",
     ),
     node("text", { x: 15, y: 16 }, "WIS"),
@@ -289,6 +297,7 @@ function cloud() {
     `${visiblePoints} of 64 shared resamples. Dashed cross: known truth.`;
 }
 function render() {
+  if (!ready || !group) return;
   stop();
   row = group[Number($("seed").value)];
   visiblePoints = 64;
@@ -296,6 +305,7 @@ function render() {
     probe = $("probe").value,
     result = chosen(row, method, probe);
   $("probe").disabled = method !== "native";
+  $("undo-note").disabled = clearedNote === null;
   $("identity").textContent =
     `Dataset ${row.id + 1}/256 · model ${row.model + 1} · n=${row.n} · overlap ${row.overlap} · seed ${row.seed}`;
   $("estimate").textContent = fixed(result.score);
@@ -354,11 +364,20 @@ function render() {
   );
   $("matrix").textContent =
     `Bootstrap error matrix: [[${row.matrix[0].map(fixed).join(", ")}], [${row.matrix[1].map(fixed).join(", ")}]]. Each row is centred at its own full-dataset score.`;
+  tableRows(
+    $("bootstrap-rows"),
+    row.bootstrap_scores[0].map((v, i) => [
+      i + 1,
+      String(v),
+      String(row.bootstrap_scores[1][i]),
+    ]),
+  );
   manual();
   cloud();
+  syncLink();
 }
 function manual() {
-  if (!row) return;
+  if (!ready || !row) return;
   const a = Number($("manual").value),
     s = chosen(row, "manual", "base", a);
   $("manual-value").textContent = a.toFixed(2);
@@ -368,8 +387,10 @@ function manual() {
   );
   $("manual-result").textContent =
     `Manual estimate ${fixed(s.score)}; squared error ${fixed((s.score - row.truth) ** 2)}. WIS weight ${(1 - a).toFixed(2)}.`;
+  syncLink();
 }
 function download(name, body, type) {
+  if (!ready || !row) return;
   const url = URL.createObjectURL(new Blob([body], { type })),
     a = document.createElement("a");
   a.href = url;
@@ -392,6 +413,7 @@ for (const [id, delta] of [
     render();
   });
 $("play").addEventListener("click", () => {
+  if (!ready || !row) return;
   if (timer) {
     stop();
     return;
@@ -410,6 +432,15 @@ $("play").addEventListener("click", () => {
     if (visiblePoints === 64) stop();
   }, 45);
 });
+$("step").addEventListener("click", () => {
+  if (!ready || !row) return;
+  stop();
+  visiblePoints = visiblePoints === 64 ? 1 : visiblePoints + 1;
+  cloud();
+});
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stop);
+$("note").addEventListener("focus", stop);
+$("manual").addEventListener("focus", stop);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
@@ -425,43 +456,97 @@ try {
   $("note-status").textContent =
     "Device storage unavailable; downloads still include your note.";
 }
-$("note").addEventListener("input", () => {
+function saveNote() {
   try {
     localStorage.setItem("estimate-room-note", $("note").value);
     $("note-status").textContent = "Note saved on this device.";
   } catch {
     $("note-status").textContent =
-      "Could not save on this device. Download the review to retain this note.";
+      "Device storage is unavailable. This tab retains the note; download your review before closing it.";
   }
+}
+$("note").addEventListener("input", saveNote);
+$("clear-note").addEventListener("click", () => {
+  if (!ready) return;
+  clearedNote = $("note").value;
+  $("note").value = "";
+  $("undo-note").disabled = false;
+  saveNote();
+  $("note").focus();
 });
+$("undo-note").addEventListener("click", () => {
+  if (!ready || clearedNote === null) return;
+  $("note").value = clearedNote;
+  clearedNote = null;
+  $("undo-note").disabled = true;
+  saveNote();
+  $("note").focus();
+});
+function syncLink() {
+  if (!ready || !row) return;
+  const q = new URLSearchParams();
+  for (const id of [
+    "model",
+    "n",
+    "overlap",
+    "seed",
+    "method",
+    "probe",
+    "manual",
+  ])
+    q.set(id, $(id).value);
+  history.replaceState(null, "", location.pathname + "?" + q + location.hash);
+}
+function reviewRecord() {
+  if (!ready || !row) return null;
+  const method = $("method").value;
+  const probe = method === "native" ? $("probe").value : "base";
+  const a = Number($("manual").value);
+  return {
+    ...review(row, method, probe, a, $("note").value),
+    manual_calculation: {
+      ...chosen(row, "manual", "base", a),
+      scope:
+        "User calculation on saved scores, separate from the selected saved method and the registered study.",
+    },
+    displayed_bootstrap_points: visiblePoints,
+    review_url: location.href,
+  };
+}
 $("download").addEventListener("click", () =>
   download(
     "estimate-room-review.json",
-    JSON.stringify(
-      review(
-        row,
-        $("method").value,
-        $("probe").value,
-        Number($("manual").value),
-        $("note").value,
-      ),
-      null,
-      2,
-    ) + "\n",
+    JSON.stringify(reviewRecord(), null, 2) + "\n",
     "application/json",
   ),
 );
-$("bootstrap-download").addEventListener("click", () =>
-  download("estimate-room-bootstrap.csv", bootstrapCSV(row), "text/csv"),
+$("bootstrap-download").addEventListener(
+  "click",
+  () =>
+    ready &&
+    row &&
+    download("estimate-room-bootstrap.csv", bootstrapCSV(row), "text/csv"),
 );
-$("logs-download").addEventListener("click", () =>
-  download("estimate-room-logs.csv", logsCSV(row), "text/csv"),
+$("logs-download").addEventListener(
+  "click",
+  () =>
+    ready &&
+    row &&
+    download("estimate-room-logs.csv", logsCSV(row), "text/csv"),
 );
 async function init() {
+  const token = ++initEpoch;
+  ready = false;
+  row = null;
+  ++serial;
   lock(true);
   try {
     const pin = await verified("index-pin.json");
-    index = await verified("index.json", pin.sha256);
+    const nextIndex = await verified("index.json", pin.sha256);
+    if (token !== initEpoch) return;
+    index = nextIndex;
+    $("seed").replaceChildren();
+    $("method").replaceChildren();
     for (let i = 0; i < 16; i++) {
       const o = document.createElement("option");
       o.value = i;
@@ -474,15 +559,32 @@ async function init() {
       o.textContent = v;
       $("method").append(o);
     }
+    const q = new URLSearchParams(location.search);
+    for (const id of ["model", "n", "overlap", "seed", "method", "probe"]) {
+      const e = $(id),
+        value = q.get(id);
+      if ([...e.options].some((o) => o.value === value)) e.value = value;
+    }
+    const manualWeight = Number(q.get("manual"));
+    if (
+      q.has("manual") &&
+      Number.isFinite(manualWeight) &&
+      manualWeight >= -1 &&
+      manualWeight <= 2
+    )
+      $("manual").value = String(manualWeight);
     renderOverall();
     await load();
   } catch (error) {
-    fail(error);
+    if (token === initEpoch) fail(error);
   }
 }
-$("retry").addEventListener("click", () => (index ? load() : init()));
+$("retry").addEventListener("click", async () => {
+  await (index ? load() : init());
+  if (ready) $("identity").focus();
+});
 window.addEventListener("resize", () => {
-  if (row) {
+  if (ready && row) {
     estimatePlot(chosen(row, $("method").value, $("probe").value));
     cloud();
   }

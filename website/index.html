@@ -8,6 +8,10 @@
       content="A finite-bandit OPERA diagnostic: inspect estimator weights, bootstrap error and conventional controls."
     />
     <title>Estimate Room · Agreement is not accuracy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23713650%27/%3E%3Cpath d=%27M8 7h17v4H12v3h10v4H12v3h13v4H8z%27 fill=%27%23f5f0e6%27/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -42,7 +46,7 @@
           <h2>The whole set</h2>
           <div
             role="group"
-          id="overall"
+            id="overall"
             class="bar-chart"
             aria-label="Overall mean squared error"
           ></div>
@@ -57,7 +61,7 @@
           </p>
         </div>
       </section>
-      <section id="desk" tabindex="-1">
+      <section id="desk" tabindex="-1" aria-label="Estimate review desk">
         <div class="section-heading">
           <h2>Open the evidence.</h2>
           <p>A point estimate, its weights, and the data behind it.</p>
@@ -101,7 +105,7 @@
             ><button id="next">Next seed →</button>
           </div>
           <div id="review" hidden>
-            <p class="eyebrow" id="identity"></p>
+            <p class="eyebrow" id="identity" tabindex="-1"></p>
             <div class="reading">
               <div>
                 <span>Selected point estimate</span
@@ -138,7 +142,10 @@
             </details>
             <div class="plot-head">
               <h3>The bootstrap cloud</h3>
-              <button id="play">Reveal 64 resamples</button>
+              <div class="cloud-actions">
+                <button id="play">Reveal 64 resamples</button
+                ><button id="step">Next point</button>
+              </div>
             </div>
             <svg id="cloud" role="img" viewBox="0 0 640 330"></svg>
             <p id="cloud-progress" role="status"></p>
@@ -147,6 +154,29 @@
               estimates, not a confidence region. The population truth is known
               because the model is authored.
             </p>
+            <details>
+              <summary>All 64 bootstrap pairs · exact values</summary>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Exact shared bootstrap estimates"
+              >
+                <table>
+                  <caption>
+                    Saved pairs; row numbers follow the original resample order.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Resample</th>
+                      <th scope="col">IS estimate</th>
+                      <th scope="col">WIS estimate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bootstrap-rows"></tbody>
+                </table>
+              </div>
+            </details>
             <details>
               <summary>All saved methods for this dataset</summary>
               <div
@@ -194,13 +224,22 @@
             <div class="save">
               <h3>Keep a review.</h3>
               <label
-                >Review note · stored on this device<textarea
+                >Review note · shared across datasets on this device<textarea
                   id="note"
                   rows="3"
                   placeholder="Which estimate would you examine further, and why?"
                 ></textarea>
               </label>
               <p id="note-status" role="status"></p>
+              <div class="actions">
+                <button id="clear-note">Clear note</button
+                ><button id="undo-note" disabled>Undo clear</button>
+              </div>
+              <p class="quiet">
+                The JSON keeps the selected saved method and your manual
+                calculation separately. CSV downloads contain all saved rows,
+                including points hidden during playback.
+              </p>
               <div class="actions">
                 <button id="download">Download review · JSON</button
                 ><button id="bootstrap-download">Bootstrap data · CSV</button
