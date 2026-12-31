@@ -1,5 +1,7 @@
 # Estimate Room
 
+[Study website](https://harsh23kashyap.github.io/estimate-room/)
+
 A review application and authored contextual-bandit diagnostic related to [OPERA](https://arxiv.org/abs/2405.17708v2), by Allen Nie, Yash Chandak, Christina J. Yuan, Anirudhan Badrinath, Yannis Flet-Berliac and Emma Brunskill (NeurIPS 2024).
 
 The registered bounded-weight candidate tied unchanged OPERA in all256datasets. Exact and near-duplicate probes were stable. Equal weights had lower overall MSE, but not in every subgroup. No general improvement, deployment-safety or original-benchmark reproduction claim is made.
