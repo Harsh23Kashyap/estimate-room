@@ -604,3 +604,11 @@ caption {
 #overall {
   min-height: 310px;
 }
+
+@media (max-width: 480px) {
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  main > section, label { min-width: 0; }
+
+  header { flex-wrap: wrap; }
+  header a { overflow-wrap: anywhere; }
+}
