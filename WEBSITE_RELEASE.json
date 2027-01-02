@@ -17,8 +17,13 @@
   "cases/model-3-n32-o1.json": "c1eacc34285b377fe28da02c0d966d72291bb96aea75eff52631e6b08808d7eb",
   "cases/model-3-n32-o3.json": "4420714ac27d6bf0eb6cc00e8f422737634841af6abfbbb2593eee4e28559895",
   "engine.mjs": "a529380f1f09ae626162903c5131898ed15af501b960d706fe428f2a2849bcc1",
+  "fonts/README.txt": "accea0759fcb092142d0b7dfece2d77bff9d6b41942e7ad04f9d99babd8c1e47",
+  "fonts/karla-OFL.txt": "8c83f8038656f2e4084407ae6b8f997e58f9690cf57a64eb7412d2c24c98edb3",
+  "fonts/karla-normal-400-700.woff2": "690fabf2f17b4a9833e86103153cc497d3d6c4e8bf2d5fb8ade6a005f5fd731e",
+  "fonts/newsreader-OFL.txt": "865f0949b59fab5925506f80102dff3d12e8666412daf52d212db969d40adc25",
+  "fonts/newsreader-normal-400-500.woff2": "01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a",
   "index-pin.json": "b342a85006e008c4953d8a49a33beea02a6704db74195c4217a3d66f89d63376",
-  "index.html": "90b7aa15e3dcc85aa7f21d3f015a8a41e72c507fb66fa87ae7ee0077a5707a91",
+  "index.html": "f022c3aaf6c26b40430ff17e23b8116ca205ff86e05a5496a94516c28a4344dd",
   "index.json": "e41ab8128363dd240e2637237300d5aa87c1c4028e244b220157cb463cd4a926",
-  "style.css": "0affb1cacec58f600b3f06689292e24d957dc8e99883fd4fe89b7007afb63fcd"
+  "style.css": "77593474ce78c86b7acec66330bd5a6f4d06f0a0978f5839fd7a0da6926d31dd"
 }
